@@ -87,50 +87,52 @@ export default function P7() {
         </Card>
         <Card title="Armado · cuatro adaptadores, ninguno es de gestión">
           <p className="text-sm">Con las máquinas <b>apagadas</b>. R1 puede ser el Router Borde. La interfaz de VirtualBox permite cuatro por VM y esta topología los usa todos.</p>
-          <table className="w-full text-sm">
-            <thead className="text-left text-slate-500">
-              <tr>
-                <th className="py-1">Nodo</th>
-                <th>Adaptador 1</th>
-                <th>Adaptador 2</th>
-                <th>Adaptador 3</th>
-                <th>Adaptador 4</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-t border-slate-100">
-                <td className="py-1.5 pr-2 font-mono">R1</td>
-                <td>
-                  Red Interna <code>lan1</code>
-                </td>
-                <td>
-                  Red Interna <code>lan2</code>
-                </td>
-                <td>
-                  Red Interna <code>lan3</code>
-                </td>
-                <td>
-                  Red Interna <code>uplink</code>
-                </td>
-              </tr>
-              <tr className="border-t border-slate-100">
-                <td className="py-1.5 pr-2 font-mono">C1 / C2 / C3</td>
-                <td>gestión</td>
-                <td>Red Interna de su LAN</td>
-                <td>—</td>
-                <td>—</td>
-              </tr>
-              <tr className="border-t border-slate-100">
-                <td className="py-1.5 pr-2 font-mono">internet</td>
-                <td>gestión</td>
-                <td>
-                  Red Interna <code>uplink</code>
-                </td>
-                <td>—</td>
-                <td>—</td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="text-left text-slate-500">
+                <tr>
+                  <th className="px-3 py-1">Nodo</th>
+                  <th className="px-3">Adaptador 1</th>
+                  <th className="px-3">Adaptador 2</th>
+                  <th className="px-3">Adaptador 3</th>
+                  <th className="px-3">Adaptador 4</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="px-3 py-1.5 font-mono">R1</td>
+                  <td className="px-3">
+                    Red Interna <code>lan1</code>
+                  </td>
+                  <td className="px-3">
+                    Red Interna <code>lan2</code>
+                  </td>
+                  <td className="px-3">
+                    Red Interna <code>lan3</code>
+                  </td>
+                  <td className="px-3">
+                    Red Interna <code>uplink</code>
+                  </td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="px-3 py-1.5 font-mono">C1 / C2 / C3</td>
+                  <td className="px-3">gestión</td>
+                  <td className="px-3">Red Interna de su LAN</td>
+                  <td className="px-3">—</td>
+                  <td className="px-3">—</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="px-3 py-1.5 font-mono">internet</td>
+                  <td className="px-3">gestión</td>
+                  <td className="px-3">
+                    Red Interna <code>uplink</code>
+                  </td>
+                  <td className="px-3">—</td>
+                  <td className="px-3">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p className="text-sm">
             El nodo <code>internet</code> lleva solo <code>10.0.2.2/24</code>, <b>sin gateway</b>. A R1 se entra <b>por la consola de la VM</b>; WinBox se usa contra los clientes. Si no da la RAM para tres clientes: uno solo, y se lo mueve de Red Interna según el rol.
           </p>
