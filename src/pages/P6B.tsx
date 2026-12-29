@@ -239,7 +239,11 @@ export default function P6B() {
         <Link to="/p6" className="text-teal-800 underline">
           DHCP e IPoE
         </Link>
-        ). Entregable: se sube al campus. La rúbrica con puntaje está al pie de la guía de la Práctica 6; estas mitades traen el checklist, no la tabla de puntos. Después de P6: P7 — NAT de carrier · las direcciones de 100.64.x son las que se traducen.
+        ). Entregable: se sube al campus. La rúbrica con puntaje está al pie de la guía de la Práctica 6; estas mitades traen el checklist, no la tabla de puntos. Después:{' '}
+        <Link to="/p7" className="text-teal-800 underline">
+          P7 · NAT de carrier
+        </Link>{' '}
+        — las direcciones de 100.64.x son las que se traducen.
       </p>
     </div>
   )
