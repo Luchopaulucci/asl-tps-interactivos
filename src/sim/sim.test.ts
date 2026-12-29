@@ -8,6 +8,8 @@ import { OspfSim, defaultOspfRouters, electDrBdr, finalState } from './ospf'
 import { BgpSim, sessionCanEstablish } from './bgp'
 import { DhcpSim, allocate, clientNext, DORA } from './dhcp'
 import { PppoeSim, allocatePpp, DISCOVERY, POOL_PPPOE, findSecret, poolCount, serviceCut, DEFAULT_SECRETS } from './pppoe'
+import { Nat } from './nat'
+import { Qos } from './qos'
 import type { Device } from './types'
 
 const preset = (list: typeof p2Presets, id: string) => list.find((p) => p.id === id)!.routes
@@ -283,5 +285,28 @@ describe('P6 · PPPoE', () => {
     expect(sim.secrets.find((s) => s.name === 'abonado1')!.profile).toBe('plan-50m')
     expect(sim.queues[0].limit).toBe('50M/50M')
     expect(sim.sessions[0].name).toBe('abonado1')
+  })
+})
+
+describe('P7 · NAT / CGNAT', () => {
+  it('CGNAT: C1 cae en 1024-1523 y 1777 audita a C2', () => {
+    expect(Nat.translate('192.168.1.10')).toEqual({ ip: '10.0.2.1', port: 1024 })
+    expect(Nat.audit('10.0.2.1', 1777)?.client).toBe('C2')
+    expect(Nat.dstAtFilter('192.168.2.10')).toBe('192.168.3.10')
+    expect(Nat.fullNat('192.168.1.10', '192.168.2.10', true).replyDst).toBe('192.168.3.1')
+  })
+})
+
+describe('P8 · mangle + colas', () => {
+  it('marca conexión UDP/53, después el paquete; DNS priority 1 y sin padre no compite', () => {
+    const conn = Qos.markConnection('udp', 53)
+    expect(conn).toBe('dns-conn')
+    expect(Qos.markPacket(conn, false)).toBeUndefined()
+    expect(Qos.markPacket(conn, true)).toBe('dns-packets')
+    const dns = Qos.dns(true)
+    expect(dns).toMatchObject({ parent: 'TOTAL', packetMark: 'dns-packets', priority: '1/1', maxLimit: '512k/512k' })
+    expect(Qos.competes(Qos.dns(false))).toBe(false)
+    const queues = [Qos.parent(), Qos.resto(true), Qos.dns(true)]
+    expect(Qos.classify('dns-packets', queues)).toBe('RESTO')
   })
 })

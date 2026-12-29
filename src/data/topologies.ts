@@ -240,3 +240,84 @@ export function p6PppoeTopology(opts: {
     }),
   }
 }
+
+// ---------------- P7 · NAT de carrier ----------------
+export function p7Topology(): Topology {
+  return {
+    width: 1000,
+    height: 420,
+    segments: [
+      { id: 'lan1', label: 'lan1', sub: '192.168.1.0/24 · ether1', kind: 'link' },
+      { id: 'lan2', label: 'lan2', sub: '192.168.2.0/24 · ether2', kind: 'link' },
+      { id: 'lan3', label: 'lan3', sub: '192.168.3.0/24 · ether3', kind: 'link' },
+      { id: 'uplink', label: 'uplink', sub: '10.0.2.0/24 · ether4', kind: 'link' },
+    ],
+    devices: [
+      {
+        id: 'C1',
+        label: 'C1',
+        kind: 'host',
+        x: 140,
+        y: 80,
+        note: '192.168.1.10 · inicia',
+        ifaces: [{ name: 'ether2', mac: mac('C1', '02'), ip: '192.168.1.10', prefix: 24, segment: 'lan1' }],
+      },
+      {
+        id: 'C2',
+        label: 'C2',
+        kind: 'host',
+        x: 140,
+        y: 210,
+        note: '192.168.2.10 · aparente',
+        ifaces: [{ name: 'ether2', mac: mac('C2', '02'), ip: '192.168.2.10', prefix: 24, segment: 'lan2' }],
+      },
+      {
+        id: 'C3',
+        label: 'C3',
+        kind: 'host',
+        x: 140,
+        y: 340,
+        note: '192.168.3.10 · real',
+        ifaces: [{ name: 'ether2', mac: mac('C3', '02'), ip: '192.168.3.10', prefix: 24, segment: 'lan3' }],
+      },
+      {
+        id: 'R1',
+        label: 'R1',
+        kind: 'router',
+        x: 520,
+        y: 210,
+        note: 'hace el NAT',
+        ifaces: [
+          { name: 'ether1', mac: mac('01', '01'), ip: '192.168.1.1', prefix: 24, segment: 'lan1' },
+          { name: 'ether2', mac: mac('01', '02'), ip: '192.168.2.1', prefix: 24, segment: 'lan2' },
+          { name: 'ether3', mac: mac('01', '03'), ip: '192.168.3.1', prefix: 24, segment: 'lan3' },
+          { name: 'ether4', mac: mac('01', '04'), ip: '10.0.2.1', prefix: 24, segment: 'uplink' },
+        ],
+      },
+      {
+        id: 'INET',
+        label: 'internet',
+        kind: 'host',
+        x: 860,
+        y: 210,
+        note: '10.0.2.2 · sin gateway',
+        ifaces: [{ name: 'ether2', mac: mac('IN', '02'), ip: '10.0.2.2', prefix: 24, segment: 'uplink' }],
+      },
+    ],
+  }
+}
+
+/** P8 reusa LAN1 + uplink de P7. lan2/lan3 pueden quedar conectadas: no molestan. */
+export function p8Topology(): Topology {
+  const t = p7Topology()
+  return {
+    ...t,
+    devices: t.devices.map((d) => {
+      if (d.id === 'C2' || d.id === 'C3') return { ...d, muted: true, note: 'P7 · no se usa' }
+      if (d.id === 'C1') return { ...d, note: '192.168.1.10 · consulta DNS' }
+      if (d.id === 'R1') return { ...d, note: 'marca y encola' }
+      if (d.id === 'INET') return { ...d, note: '10.0.2.2 · DNS + btest' }
+      return d
+    }),
+  }
+}

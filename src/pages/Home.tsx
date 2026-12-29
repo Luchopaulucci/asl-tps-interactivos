@@ -9,6 +9,8 @@ const CARDS = [
   { to: '/p5', tag: 'P5', title: 'BGP', text: 'R1 (AS 65001) y R3 (AS 65003): TCP 179, OPEN, KEEPALIVE, UPDATE con AS_PATH y la ruta b con distance 20.', sees: ['established', 'una sola punta = no sube', 'eBGP 20 vs OSPF 110'] },
   { to: '/p6', tag: 'P6·A', title: 'DHCP e IPoE', text: 'DORA paso a paso: Discover en broadcast, Offer, Request, Ack. El lease en R1, el network que se olvida y el mismo servidor sobre la VLAN 100.', sees: ['xid / yiaddr', 'lease bound', 'VID 100'] },
   { to: '/p6b', tag: 'P6·B', title: 'PPPoE', text: 'Antes de dar dirección, usuario y contraseña. PADI/PADO/PADR/PADS, LCP, auth, IPCP (la IP no sale de DHCP) y la cola del plan que aparece sola. Después, cortar el servicio — y por qué a veces no alcanza.', sees: ['session-id', 'IPCP 100.64.0.x', 'cola <pppoe-abonado1>'] },
+  { to: '/p7', tag: 'P7', title: 'NAT de carrier', text: 'Masquerade y port-forward, después Full-NAT (C1 cree hablar con C2, sirve C3) y CGNAT determinístico: tres clientes, una IP, rangos de puertos fijos. Al final filter y raw, y por qué ninguno de los dos es NAT.', sees: ['dst-nat + src-nat', 'to-ports 1024-1523', 'raw → dstnat → filter'] },
+  { to: '/p8', tag: 'P8', title: 'Mangle + QoS', text: 'Marcar la conexión DNS, marcar sus paquetes, y una jerarquía de Simple Queues: TOTAL a 512k, DNS con priority 1, RESTO con 8. La prueba no son los contadores: es la latencia con el enlace saturado.', sees: ['dns-conn', 'dns-packets', 'parent=TOTAL'] },
 ]
 
 export default function Home() {
@@ -41,7 +43,7 @@ export default function Home() {
         ))}
       </div>
       <p className="mt-6 text-sm text-slate-500">
-        La materia tiene 6 prácticas publicadas (P1 a P6, esta última en dos mitades); la P7 (NAT / CGNAT) todavía no está.
+        La materia tiene 8 prácticas publicadas (P1 a P8; P6 en dos mitades). P7 es NAT de carrier (Full-NAT y CGNAT); P8 es mangle + QoS.
       </p>
     </div>
   )

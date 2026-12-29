@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 export function PageHeader({ tag, title, subtitle, chips }: { tag: string; title: string; subtitle: ReactNode; chips?: string[] }) {
   return (
@@ -59,13 +59,34 @@ export function ScenarioTabs<T extends string>({ value, onChange, options }: { v
   )
 }
 
+function CopyBtn({ text }: { text: string }) {
+  const [ok, setOk] = useState(false)
+  return (
+    <button
+      type="button"
+      className={`absolute right-1.5 top-1.5 rounded px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide ${ok ? 'bg-teal-700 text-white' : 'bg-slate-800 text-slate-300 hover:text-white'}`}
+      onClick={() => {
+        void navigator.clipboard.writeText(text).then(() => {
+          setOk(true)
+          setTimeout(() => setOk(false), 1400)
+        })
+      }}
+    >
+      {ok ? 'copiado' : 'copiar'}
+    </button>
+  )
+}
+
 export function Commands({ items }: { items: { cmd: string; what: string; where?: string }[] }) {
   return (
     <Card title="Comandos de la práctica">
       <div className="space-y-2">
-        {items.map((c) => (
-          <div key={c.cmd} className="grid min-w-0 gap-1 rounded-lg border border-slate-200 p-2.5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-3">
-            <pre className="max-w-full overflow-x-auto rounded-md bg-slate-900 px-2.5 py-1.5 font-mono text-[12.5px] text-teal-200">{c.cmd}</pre>
+        {items.map((c, i) => (
+          <div key={i} className="grid min-w-0 gap-1 rounded-lg border border-slate-200 p-2.5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-3">
+            <div className="relative min-w-0">
+              <pre className="max-w-full overflow-x-auto rounded-md bg-slate-900 px-2.5 py-1.5 pr-16 font-mono text-[12.5px] text-teal-200">{c.cmd}</pre>
+              <CopyBtn text={c.cmd} />
+            </div>
             <div className="text-sm">
               {c.where && <span className="mr-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-600">{c.where}</span>}
               {c.what}

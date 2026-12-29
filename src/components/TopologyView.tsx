@@ -158,9 +158,16 @@ export default function TopologyView({
               y = d.y + (other.y > d.y ? 78 : -76)
             } else if (other) {
               // En enlaces horizontales se escalonan: el de la izquierda arriba, el de la derecha abajo.
+              // Varias ifaces del mismo lado (P7: ether1–ether3 de R1) no pueden ir en el mismo punto.
               const dir = Math.sign(other.x - d.x)
+              const sameDir = d.ifaces.filter((iface) => {
+                const oth = attached(topo, iface.segment).find((x) => x.id !== d.id)
+                return oth && Math.sign(oth.x - d.x) === dir
+              })
+              const slot = Math.max(0, sameDir.findIndex((iface) => iface.name === i.name))
+              const spread = sameDir.length > 1 ? (slot - (sameDir.length - 1) / 2) * 36 : 0
               x = d.x + dir * 34
-              y = d.y + (dir > 0 ? 22 : 50)
+              y = d.y + (dir > 0 ? 22 : 50) + spread
               anchor = dir > 0 ? 'start' : 'end'
             } else return null
             return (

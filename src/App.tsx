@@ -9,6 +9,8 @@ import P4 from './pages/P4'
 import P5 from './pages/P5'
 import P6 from './pages/P6'
 import P6B from './pages/P6B'
+import P7 from './pages/P7'
+import P8 from './pages/P8'
 
 export const NAV = [
   { to: '/guia-0', short: 'G0', label: 'Guía 0 · Convenciones' },
@@ -19,6 +21,8 @@ export const NAV = [
   { to: '/p5', short: 'P5', label: 'P5 · BGP' },
   { to: '/p6', short: 'P6A', label: 'P6·A · DHCP e IPoE' },
   { to: '/p6b', short: 'P6B', label: 'P6·B · PPPoE' },
+  { to: '/p7', short: 'P7', label: 'P7 · NAT / CGNAT' },
+  { to: '/p8', short: 'P8', label: 'P8 · Mangle + QoS' },
 ]
 
 export default function App() {
@@ -76,6 +80,8 @@ export default function App() {
           <Route path="/p5" element={<P5 />} />
           <Route path="/p6" element={<P6 />} />
           <Route path="/p6b" element={<P6B />} />
+          <Route path="/p7" element={<P7 />} />
+          <Route path="/p8" element={<P8 />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
