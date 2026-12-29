@@ -167,7 +167,9 @@ export class QosSim {
       text: withParent
         ? 'DNS primero (las simple queues se evalúan de arriba abajo), parent=TOTAL, packet-mark=dns-packets, priority=1/1. RESTO sin packet-mark (todo lo demás), priority=8/8, mismo tope: la prioridad reparte. Las hijas sin parent no compiten con nadie.'
         : 'Las hijas no declaran parent=TOTAL. priority no hace nada: cada cola está suelta, TOTAL (primera en la lista) se queda con todo el tráfico y el DNS hace fila con la descarga.',
-      cmd: '/queue simple add name=DNS parent=TOTAL target=192.168.1.0/24 packet-mark=dns-packets max-limit=512k/512k priority=1/1\n/queue simple add name=RESTO parent=TOTAL target=192.168.1.0/24 max-limit=512k/512k priority=8/8',
+      cmd: withParent
+        ? '/queue simple add name=DNS parent=TOTAL target=192.168.1.0/24 packet-mark=dns-packets max-limit=512k/512k priority=1/1\n/queue simple add name=RESTO parent=TOTAL target=192.168.1.0/24 max-limit=512k/512k priority=8/8'
+        : '/queue simple add name=DNS target=192.168.1.0/24 packet-mark=dns-packets max-limit=512k/512k priority=1/1\n/queue simple add name=RESTO target=192.168.1.0/24 max-limit=512k/512k priority=8/8',
       packets: [this.pkt('C1', 'R1', 'lan1', cls ?? 'sin clase', this.dnsLayers(pkt))],
       highlight: ['R1'],
       status: withParent ? 'ok' : 'fail',
